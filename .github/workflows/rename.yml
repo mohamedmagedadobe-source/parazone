@@ -1,0 +1,26 @@
+name: Rename parazon to index
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html with parazon.html
+        run: |
+          if [ -f parazon.html ]; then
+            git mv parazon.html index.html
+          else
+            curl -L -o index.html "https://github.com/mohamedmagedadobe-source/parazone/releases/download/temp-parazon/parazon.html"
+            ls -lh index.html
+          fi
+      - name: Commit and push
+        run: |
+          git config user.name "mohamedmagedadobe-source"
+          git config user.email "mohamedmagedadobe-source@users.noreply.github.com"
+          git add index.html
+          git commit -m "Replace index.html with new Parazone version" || echo "No changes to commit"
+          git push || echo "Nothing to push"
